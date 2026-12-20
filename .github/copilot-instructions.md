@@ -1,32 +1,5 @@
-# Project general coding guidelines
+# GitHub Copilot Instructions
 
-This project is a Python library that implements the REST API for SW360, an
-open-source enterprise component management system developed by the Eclipse
-Foundation.
+This file provides guidance to GitHub Copilot  when working with code in this repository.
 
-## General
-
-- Use `poetry` to manage the project.
-- Use `requests` for HTTP communication.
-- Use `pytest` for unit testing.
-- Use `responses` for mocking HTTP requests.
-
-## Code Style
-
-- use `flake8`
-- use `isort`
-- use type hints
-- use `requests` for HTTP communication
-
-## Naming Conventions
-
-- Follow PEP 8 naming conventions
-- Use ALL_CAPS for constants
-
-## Code Quality
-
-- Use meaningful variable and function names that clearly describe their purpose
-- Include helpful comments for complex logic
-- Add error handling for user inputs and API calls
-- Use type hints throughout the codebase for better IDE support
-- Include docstrings for all public methods
+Read ../AGENTS.md

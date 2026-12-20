@@ -1,17 +1,33 @@
 # SPDX-FileCopyrightText: (c) 2018-2026 Siemens
 # SPDX-License-Identifier: MIT
 
-[tool.poetry]
+[project]
 name = "sw360"
 version = "1.13.0"
 description = "Python interface to the SW360 software component catalogue"
-authors = ["Thomas Graf <thomas.graf@siemens.com>",
-"Gernot Hillier <gernot.hillier@siemens.com>"]
-license = "MIT License"
-readme="Readme.md"
-include = ["LICENSE.md"]
-repository = "https://github.com/sw360/sw360python"
-homepage = "https://github.com/sw360/sw360python"
+authors = [
+    { name = "Thomas Graf", email = "thomas.graf@siemens.com" },
+    { name = "Gernot Hillier", email = "gernot.hillier@siemens.com" },
+]
+license = "MIT"
+license-files = ["License.md", "LICENSES/*"]
+readme = "Readme.md"
+requires-python = ">=3.11,<4.0"
+dependencies = [
+    "requests (>=2.33,<3.0)",
+    "pyjwt (>=2.13.0,<3.0.0)",
+]
+# classifiers are kept in [tool.poetry], so that Poetry still adds
+# the classifiers for the supported Python versions automatically
+dynamic = ["classifiers"]
+
+[project.urls]
+Homepage = "https://github.com/sw360/sw360python"
+Repository = "https://github.com/sw360/sw360python"
+Documentation = "https://sw360.github.io/sw360python/"
+Changelog = "https://github.com/sw360/sw360python/blob/master/ChangeLog.md"
+
+[tool.poetry]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Environment :: Web Environment",
@@ -19,32 +35,26 @@ classifiers = [
     "Natural Language :: English",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3 :: Only",
+    "Typing :: Typed",
 ]
-
-[tool.poetry.dependencies]
-python = "^3.11"
-requests = "^2.33"
-pyjwt = "^2.13.0"
 
 [tool.poetry.group.dev.dependencies]
 colorama = "^0.4.6"
-sphinx = "^7.1.2"
-yarl = "1.9.7" # force this version because 1.8.2 will not install
-flake8 = ">=3.7.8"
-responses = "^0.17"
-pytest = "^7.2.2"
-coverage = "5.3"
-types-requests = "^2.27.11"
-types-urllib3 = "^1.26.25.14"
-isort = "^5.13.2"
-mypy = "^1.8.0"
-types-colorama = "^0.4.15.12"
-codespell = "^2.2.6"
-cyclonedx-bom = "^6.1.2"
+sphinx = "^8.2"
+flake8 = "^7.3"
+responses = "^0.26"
+pytest = "^9.2"
+coverage = "^7.18"
+types-requests = "^2.33"
+isort = "^9.0"
+mypy = "^2.5"
+types-colorama = "^0.4.15"
+codespell = "^2.4"
+cyclonedx-bom = "^9.0"
 
 [build-system]
-requires = ["poetry>=0.12"]
-build-backend = "poetry.masonry.api"
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
 
 [tool.mypy]
 mypy_path = "stubs"

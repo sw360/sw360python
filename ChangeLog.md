@@ -14,6 +14,11 @@
 * ci: we run codespell checks.
 * ci: we use newer actions and use action pinning.
 * ci: we now use dependabot.
+* fix: when the server keeps returning an error status (429, 5xx), an `SW360Error`
+  with status code and response details is raised after the last retry, as
+  documented. Before, `requests.exceptions.RetryError` was raised.
+* chores: `pyproject.toml` uses the standard `[project]` table and `poetry-core`
+  as build backend; dev dependencies updated.
 
 ## V1.13.0
 

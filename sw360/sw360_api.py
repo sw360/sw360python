@@ -37,6 +37,9 @@ adapter = HTTPAdapter(max_retries=Retry(
     total=5,
     status_forcelist=[429, 500, 502, 503, 504],
     respect_retry_after_header=True,
+    # after the last retry, return the error response instead of raising
+    # requests.exceptions.RetryError, so that SW360Error is raised as documented
+    raise_on_status=False,
     backoff_factor=30,
     allowed_methods=["HEAD", "GET", "OPTIONS", "POST", "PUT", "PATCH"]
 ))

@@ -205,7 +205,8 @@ class AttachmentsMixin(BaseMixin):
         hdr["Accept"] = "application/*"
         req = requests.get(download_url, allow_redirects=True, headers=hdr)
         if req.ok:
-            open(filename, "wb").write(req.content)
+            with open(filename, "wb") as outfile:
+                outfile.write(req.content)
         else:
             raise SW360Error(req, download_url)
 
@@ -240,15 +241,16 @@ class AttachmentsMixin(BaseMixin):
                            "attachmentContentId": "2",
                            "createdComment": upload_comment,
                            "attachmentType": upload_type}
-        file_data = {
-            "file": (filename, open(upload_file, "rb"), "multipart/form-data"),
-            "attachment": (
-                "",  # dummy filename
-                json.dumps(attachment_data),
-                "application/json",
-            ),
-        }
-        response = self.api_post_multipart(url, files=file_data)
+        with open(upload_file, "rb") as infile:
+            file_data = {
+                "file": (filename, infile, "multipart/form-data"),
+                "attachment": (
+                    "",  # dummy filename
+                    json.dumps(attachment_data),
+                    "application/json",
+                ),
+            }
+            response = self.api_post_multipart(url, files=file_data)
         if response is not None:
             if response.status_code == HTTPStatus.ACCEPTED:
                 logger.warning(

@@ -119,7 +119,8 @@ class LicenseMixin(BaseMixin):
             + variant
         )
         req = requests.get(url, allow_redirects=True, headers=hdr)
-        open(filename, "wb").write(req.content)
+        with open(filename, "wb") as outfile:
+            outfile.write(req.content)
 
     def get_all_licenses(self) -> List[Dict[str, Any]]:
         """Get information of about all licenses

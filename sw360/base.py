@@ -457,15 +457,16 @@ class BaseMixin():
             "attachmentType": upload_type
         }
 
-        file_data = {
-            "files": (filename, open(upload_file, "rb"), "multipart/form-data"),
-            "attachment": (
-                "",  # dummy filename
-                json.dumps(attachment_data),
-                "application/json",
-            ),
-        }
-        response = self.api_post_multipart(url, files=file_data)
+        with open(upload_file, "rb") as infile:
+            file_data = {
+                "files": (filename, infile, "multipart/form-data"),
+                "attachment": (
+                    "",  # dummy filename
+                    json.dumps(attachment_data),
+                    "application/json",
+                ),
+            }
+            response = self.api_post_multipart(url, files=file_data)
         attachment_content = None
         if response is not None:
             if response.status_code == HTTPStatus.ACCEPTED:

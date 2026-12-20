@@ -5,6 +5,10 @@
 
 # SW360 Base Library for Python
 
+## NEXT
+
+* fix: ensure that file handles are always closed.
+
 ## V1.13.0
 
 * New optional client `SW360KeycloakClient` which takes a Keycloak `client_id` and

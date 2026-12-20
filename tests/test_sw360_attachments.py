@@ -12,7 +12,7 @@ import sys
 import tempfile
 import unittest
 import warnings
-from typing import Any
+from typing import IO, Any, List, Tuple
 from unittest.mock import MagicMock, patch
 
 import responses
@@ -546,6 +546,149 @@ class Sw360TestAttachments(unittest.TestCase):
         except OSError:
             # ignore
             pass
+
+    # ----- file handles must be closed ---------------------------------
+
+    def _track_open(self, module: str) -> Tuple[Any, List[IO[Any]]]:
+        """Patch `open` in the given sw360 module and record every file
+        object it returns, so a test can check that all were closed."""
+        handles: List[IO[Any]] = []
+        real_open = open
+
+        def tracking_open(*args: Any, **kwargs: Any) -> IO[Any]:
+            handle = real_open(*args, **kwargs)
+            handles.append(handle)
+            return handle
+
+        return patch(module + ".open", create=True, side_effect=tracking_open), handles
+
+    def _logged_in_lib(self) -> SW360:
+        lib = SW360(self.MYURL, self.MYTOKEN, False)
+        lib.force_no_session = True
+        self._add_login_response()
+        self.assertTrue(lib.login_api())
+        return lib
+
+    @responses.activate
+    def test_upload_resource_attachment_closes_file(self) -> None:
+        lib = self._logged_in_lib()
+        responses.add(
+            method=responses.POST,
+            url=self.MYURL + "resource/api/releases/1234/attachments",
+            body="xxx",
+            status=200,
+        )
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            filename = os.path.join(tmpdir, "upload.txt")
+            with open(filename, "w") as f:
+                f.write("content")
+
+            tracker, handles = self._track_open("sw360.attachments")
+            with tracker:
+                lib.upload_release_attachment("1234", filename)
+
+        self.assertEqual(1, len(handles))
+        self.assertTrue(handles[0].closed)
+
+    @responses.activate
+    def test_upload_resource_attachment_closes_file_on_error(self) -> None:
+        lib = self._logged_in_lib()
+        responses.add(
+            method=responses.POST,
+            url=self.MYURL + "resource/api/releases/1234/attachments",
+            body="{}",
+            status=500,
+        )
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            filename = os.path.join(tmpdir, "upload.txt")
+            with open(filename, "w") as f:
+                f.write("content")
+
+            tracker, handles = self._track_open("sw360.attachments")
+            with tracker:
+                with self.assertRaises(SW360Error):
+                    lib.upload_release_attachment("1234", filename)
+
+        self.assertEqual(1, len(handles))
+        self.assertTrue(handles[0].closed)
+
+    @responses.activate
+    def test_upload_resource_file_closes_file(self) -> None:
+        lib = self._logged_in_lib()
+        responses.add(
+            method=responses.POST,
+            url=self.MYURL + "resource/api/attachments",
+            json={"_embedded": {"sw360:attachments": [{
+                "attachmentContentId": "abc",
+                "filename": "upload.txt",
+                "sha1": "123",
+                "attachmentType": "SOURCE",
+                "createdComment": "",
+                "checkStatus": "NOTCHECKED",
+            }]}},
+            status=200,
+        )
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            filename = os.path.join(tmpdir, "upload.txt")
+            with open(filename, "w") as f:
+                f.write("content")
+
+            tracker, handles = self._track_open("sw360.base")
+            with tracker:
+                content = lib._upload_resource_file(filename)
+
+        self.assertEqual("abc", content["attachmentContentId"])
+        self.assertEqual(1, len(handles))
+        self.assertTrue(handles[0].closed)
+
+    @responses.activate
+    def test_upload_resource_file_closes_file_on_error(self) -> None:
+        lib = self._logged_in_lib()
+        responses.add(
+            method=responses.POST,
+            url=self.MYURL + "resource/api/attachments",
+            body="{}",
+            status=500,
+        )
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            filename = os.path.join(tmpdir, "upload.txt")
+            with open(filename, "w") as f:
+                f.write("content")
+
+            tracker, handles = self._track_open("sw360.base")
+            with tracker:
+                with self.assertRaises(SW360Error):
+                    lib._upload_resource_file(filename)
+
+        self.assertEqual(1, len(handles))
+        self.assertTrue(handles[0].closed)
+
+    @responses.activate
+    def test_download_attachment_closes_file(self) -> None:
+        lib = self._logged_in_lib()
+        responses.add(
+            method=responses.GET,
+            url=self.MYURL + "resource/api/releases/1234/attachments/5678",
+            body="xxxx",
+            status=200,
+        )
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            filename = os.path.join(tmpdir, "download.txt")
+
+            tracker, handles = self._track_open("sw360.attachments")
+            with tracker:
+                lib.download_release_attachment(filename, "1234", "5678")
+
+            with open(filename) as f:
+                self.assertEqual("xxxx", f.read())
+
+        self.assertEqual(1, len(handles))
+        self.assertTrue(handles[0].closed)
 
 
 if __name__ == "__main__":

@@ -13,7 +13,8 @@ import sys
 import tempfile
 import unittest
 import warnings
-from typing import Any, Dict, List
+from typing import IO, Any, Dict, List
+from unittest.mock import patch
 
 import responses
 
@@ -753,6 +754,36 @@ class Sw360TestProjects(unittest.TestCase):
         self.assertTrue(os.path.exists(filename))
         os.remove(filename)
         os.removedirs(tmpdir)
+
+    @responses.activate
+    def test_download_license_info_closes_file(self) -> None:
+        lib = self.get_logged_in_lib()
+
+        responses.add(
+            responses.GET,
+            url=self.MYURL + "resource/api/projects/123/licenseinfo?generatorClassName=XhtmlGenerator&variant=DISCLOSURE",  # noqa
+            body="xxxx",
+            status=200,
+        )
+
+        handles: List[IO[Any]] = []
+        real_open = open
+
+        def tracking_open(*args: Any, **kwargs: Any) -> IO[Any]:
+            handle = real_open(*args, **kwargs)
+            handles.append(handle)
+            return handle
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            filename = os.path.join(tmpdir, "rdm.html")
+            with patch("sw360.license.open", create=True, side_effect=tracking_open):
+                lib.download_license_info("123", filename)
+
+            with open(filename) as f:
+                self.assertEqual("xxxx", f.read())
+
+        self.assertEqual(1, len(handles))
+        self.assertTrue(handles[0].closed)
 
     @responses.activate
     def test_get_project_vulnerabilities(self) -> None:

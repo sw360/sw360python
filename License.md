@@ -1,5 +1,5 @@
 <!--
-# SPDX-FileCopyrightText: (c) 2019-2023 Siemens
+# SPDX-FileCopyrightText: (c) 2019-2026 Siemens
 # SPDX-License-Identifier: MIT
 -->
 

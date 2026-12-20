@@ -1,7 +1,7 @@
 ﻿# -----------------------------------------
 # Run tests and create code coverage report
 
-# SPDX-FileCopyrightText: (c) 2028-2023 Siemens
+# SPDX-FileCopyrightText: (c) 2021-2023 Siemens
 # SPDX-License-Identifier: MIT
 # -----------------------------------------
 

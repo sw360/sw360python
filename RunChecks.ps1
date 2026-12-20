@@ -1,7 +1,7 @@
 ﻿# ---------------------------------------------
 # Run quality checks
 #
-# SPDX-FileCopyrightText: (c) 2019-2023 Siemens
+# SPDX-FileCopyrightText: (c) 2019-2024 Siemens
 # SPDX-License-Identifier: MIT
 # ---------------------------------------------
 

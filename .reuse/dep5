@@ -4,10 +4,14 @@ Upstream-Name: sw360python
 Upstream-Contact: T. Graf
 Source: https://github.com/sw360/sw360python
 
-Files: .gitignore README.md
-Copyright: 2018-2023 Siemens
+Files: poetry.lock
+Copyright: 2021-2026 Siemens
 License: MIT
 
-Files: poetry.lock
+Files: SBOM/*
+Copyright: 2024-2026 Siemens
+License: MIT
+
+Files: sw360/py.typed
 Copyright: 2023 Siemens
 License: MIT

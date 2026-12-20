@@ -1,3 +1,8 @@
+<!--
+# SPDX-FileCopyrightText: (c) 2026 Siemens
+# SPDX-License-Identifier: MIT
+-->
+
 # AGENTS.md
 
 This project is a Python library that implements the REST API for SW360, an

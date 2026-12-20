@@ -1,8 +1,7 @@
 ﻿# -------------------------------------------------------------------------------
 # Copyright (c) 2020-2026 Siemens
 # All Rights Reserved.
-# Authors: thomas.graf@siemens.com
-# Authors: gernot.hillier@siemens.com
+# Authors: thomas.graf@siemens.com, gernot.hillier@siemens.com
 #
 # Licensed under the MIT license.
 # SPDX-License-Identifier: MIT

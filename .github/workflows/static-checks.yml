@@ -1,7 +1,6 @@
 # This workflow will install Python dependencies and run some static checks
 
-# SPDX-FileCopyrightText: (c) 2022-2023 Siemens
-# Author: thomas.graf@siemens.com
+# SPDX-FileCopyrightText: (c) 2022-2026 Siemens
 # SPDX-License-Identifier: MIT
 
 name: Static Checks

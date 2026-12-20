@@ -1,11 +1,17 @@
+# -------------------------------------------------------------------------------
+# Copyright (c) 2019-2024 Siemens
+# All Rights Reserved.
+# Authors: thomas.graf@siemens.com
+#
+# Licensed under the MIT license.
+# SPDX-License-Identifier: MIT
+# -------------------------------------------------------------------------------
+
 # Configuration file for the Sphinx documentation builder.
 #
 # This file only contains a selection of the most common options. For a full
 # list see the documentation:
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
-#
-# SPDX-FileCopyrightText: (c) 2019-2023 Siemens
-# SPDX-License-Identifier: MIT
 
 # -- Path setup --------------------------------------------------------------
 

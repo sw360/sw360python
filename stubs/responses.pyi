@@ -1,3 +1,12 @@
+# -------------------------------------------------------------------------------
+# Copyright (c) 2023 Siemens
+# All Rights Reserved.
+# Authors: thomas.graf@siemens.com
+#
+# Licensed under the MIT license.
+# SPDX-License-Identifier: MIT
+# -------------------------------------------------------------------------------
+
 # newer version have a py.typed file...
 
 from __future__ import annotations

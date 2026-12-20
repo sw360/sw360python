@@ -2,7 +2,13 @@
 # SPDX-License-Identifier: MIT
 
 name: Build documentation and deploy
-on: [push]
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+  workflow_dispatch:
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
@@ -14,28 +20,33 @@ jobs:
 
     steps:
       - name: Checkout 🛎️
-        uses: actions/checkout@v4 # If you're using actions/checkout@v2 you must set persist-credentials to false in most cases for the deployment to work correctly.
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
 
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: ${{ matrix.python-version }}
 
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install sphinx
-          # WARNING: The scripts sphinx-apidoc, sphinx-autogen, sphinx-build and sphinx-quickstart are installed in '/home/runner/.local/bin' which is not on PATH.
+          python -m pip install poetry
+
+          # autodoc imports the sw360 package, so its dependencies are needed
+          poetry install --no-root
 
       - name: Build documentation
         run: |
-          # use sphinx to build the documentation
-          sphinx-build -b html ./docs-source ./docs
-        
+          # use sphinx to build the documentation, fail on warnings
+          # (e.g. if autodoc cannot import the sw360 package)
+          poetry run sphinx-build -W --keep-going -b html ./docs-source ./docs
+
       - name: Deploy 🚀
-        uses: JamesIves/github-pages-deploy-action@v4
+        # only publish documentation from the main branch
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+        uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
         with:
           branch: gh-pages
           folder: docs

@@ -8,6 +8,12 @@
 ## NEXT
 
 * fix: ensure that file handles are always closed.
+* ci: documentation is only build  on `master`.
+* ci: flake8: it now fails the build and uses the rules in .flake8.
+* ci: isort: it now uses --check-only --diff.
+* ci: we run codespell checks.
+* ci: we use newer actions and use action pinning.
+* ci: we now use dependabot.
 
 ## V1.13.0
 

@@ -9,18 +9,22 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   build:
 
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         python-version: ["3.14", "3.13", "3.12", "3.11"]
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
     - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v3
+      uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
       with:
         python-version: ${{ matrix.python-version }}
 
@@ -44,7 +48,7 @@ jobs:
         poetry run coverage xml --omit "*/site-packages/*.py"
 
     - name: Code Coverage Summary Report
-      uses: irongut/CodeCoverageSummary@v1.3.0
+      uses: irongut/CodeCoverageSummary@51cc3a756ddcd398d447c044c02cb6aa83fdae95 # v1.3.0
       with:
         filename: coverage.xml
         badge: true
@@ -55,13 +59,16 @@ jobs:
         indicators: true
         output: both
         thresholds: '50 75'
-    
+
     - name: Write to Job Summary
       run: |
         cat code-coverage-results.md >> $GITHUB_STEP_SUMMARY
 
     - name: Create test coverage badge
-      uses: gaelgirodon/ci-badges-action@v1
+      # update the badge only once, from the main branch: the gist token
+      # is not available to pull requests from forks
+      if: github.event_name == 'push' && github.ref == 'refs/heads/master' && matrix.python-version == '3.14'
+      uses: gaelgirodon/ci-badges-action@07a65145ff9feb271f426865f940977a94578ad4 # v1.10.0
       with:
         gist-id: 6ab639b6f9d1f6161d3db52d348d2997
         token: ${{ secrets.GIST_TOKEN_SW360PYTHON }}

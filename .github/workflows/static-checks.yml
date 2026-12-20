@@ -53,6 +53,10 @@ jobs:
         # ignore_path: examples/.markdownlintignore
         # rules: examples/rules/custom.js
 
+    - name: REUSE compliance check
+      # checks that every file has copyright and license information
+      uses: fsfe/reuse-action@676e2d560c9a403aa252096d99fcab3e1132b0f5 # v6.0.0
+
     - name: Run isort
       run: |
         poetry run isort --check-only --diff .

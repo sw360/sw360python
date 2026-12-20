@@ -19,6 +19,7 @@
   documented. Before, `requests.exceptions.RetryError` was raised.
 * chores: `pyproject.toml` uses the standard `[project]` table and `poetry-core`
   as build backend; dev dependencies updated.
+* ci: REUSE compliance is checked; `.reuse/dep5` was replaced by `REUSE.toml`.
 
 ## V1.13.0
 

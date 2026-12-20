@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: (c) 2023-2026 Siemens
+# SPDX-License-Identifier: MIT
+
+version = 1
+SPDX-PackageName = "sw360python"
+SPDX-PackageSupplier = "T. Graf"
+SPDX-PackageDownloadLocation = "https://github.com/sw360/sw360python"
+
+[[annotations]]
+path = "poetry.lock"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2021-2026 Siemens"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "SBOM/**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2024-2026 Siemens"
+SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
+path = "sw360/py.typed"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2023 Siemens"
+SPDX-License-Identifier = "MIT"

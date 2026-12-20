@@ -82,7 +82,6 @@ class LicenseMixin(BaseMixin):
             raise SW360Error(message="No license shortname provided!")
 
         url = self.url + "resource/api/licenses/" + license_shortname
-        print(url)
         response = self.api_delete(url)
         if response is not None:
             if response.ok:

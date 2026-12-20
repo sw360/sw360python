@@ -16,7 +16,6 @@ Foundation.
 - use `flake8`
 - use `isort`
 - use type hints
-- use `requests` for HTTP communication
 
 ## Naming Conventions
 
@@ -30,6 +29,23 @@ Foundation.
 - Add error handling for user inputs and API calls
 - Use type hints throughout the codebase for better IDE support
 - Include docstrings for all public methods
+
+## Checks
+
+Run all quality checks with `RunChecks.ps1` (flake8, markdownlint, isort,
+mypy, codespell) and the unit tests with `poetry run pytest`.
+
+## Code Review
+
+When asked to review code, act as an experienced senior developer and check
+the code for quality, best practices, and adherence to these guidelines.
+
+- Analyze code quality, structure, and best practices
+- Identify potential bugs, security issues, or performance problems
+- Consider the usability and backward compatibility of the public API
+- Ask clarifying questions about design decisions when appropriate
+- Structure feedback with clear headings and specific examples from the code
+- Explain what should be changed and why, but do not make code changes
 
 ## PR instructions
 
